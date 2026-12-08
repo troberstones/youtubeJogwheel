@@ -1,0 +1,118 @@
+#yt-jog-panel {
+  position: fixed;
+  z-index: 2147483647;
+  width: 168px;
+  padding: 8px 10px 10px;
+  border-radius: 14px;
+  background: rgba(24, 24, 24, 0.92);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  color: #eee;
+  font: 12px/1.2 Roboto, Arial, sans-serif;
+  user-select: none;
+  /* undo the browser's default popover styles */
+  inset: auto;
+  margin: 0;
+  border: 0;
+  height: auto;
+  overflow: visible;
+}
+
+#yt-jog-panel button {
+  font: inherit;
+  color: inherit;
+  background: #333;
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+#yt-jog-panel button:hover { background: #444; }
+
+#yt-jog-panel .jog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+#yt-jog-panel .jog-grip { cursor: move; opacity: 0.7; }
+#yt-jog-panel .jog-close { background: transparent; font-size: 16px; padding: 0 4px; }
+
+#yt-jog-panel .jog-wheel {
+  width: 148px;
+  height: 148px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #555, #1c1c1c 70%);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.15), 0 2px 8px rgba(0, 0, 0, 0.6);
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+#yt-jog-panel .jog-wheel.active { cursor: grabbing; }
+
+#yt-jog-panel .jog-rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  /* knurled edge */
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.08) 0 3deg, transparent 3deg 6deg);
+}
+#yt-jog-panel .jog-wheel::after {
+  /* inner platter */
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3a3a3a, #222);
+  pointer-events: none;
+}
+#yt-jog-panel .jog-dimple {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #f03;
+  box-shadow: 0 0 6px rgba(255, 0, 51, 0.8);
+}
+
+#yt-jog-panel .jog-readout {
+  margin: 8px 0 6px;
+  text-align: center;
+  font: 16px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.5px;
+}
+
+#yt-jog-panel .jog-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+#yt-jog-panel .jog-fps.auto { color: #6fdc8c; }
+
+#yt-jog-panel .jog-header-buttons { display: flex; align-items: center; gap: 2px; }
+#yt-jog-panel .jog-cache { background: transparent; padding: 0 4px; opacity: 0.35; filter: grayscale(1); }
+#yt-jog-panel .jog-cache.on { opacity: 1; filter: none; }
+
+/* Cached frame drawn over the video while the real seek catches up */
+#yt-jog-overlay {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#yt-jog-panel .jog-mode { background: transparent; padding: 0 4px; font-size: 14px; }
+#yt-jog-panel .jog-wheel.drag-mode { cursor: ew-resize; }
+
+#yt-jog-panel .jog-transport { margin-bottom: 4px; }
+#yt-jog-panel .jog-controls button { flex: 1; }
+#yt-jog-panel .jog-transport .jog-play { flex: 2; }
+
+#yt-jog-panel .jog-speed { margin-bottom: 4px; gap: 2px; }
+#yt-jog-panel .jog-speed button { padding: 4px 0; font-variant-numeric: tabular-nums; }
+#yt-jog-panel .jog-speed button.on { background: #6fdc8c; color: #111; }

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Jog Wheel",
+  "version": "1.1.0",
+  "description": "A jog wheel overlay for frame-accurate scrubbing on YouTube.",
+  "action": {
+    "default_title": "Show/hide the jog wheel (Option+J)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
