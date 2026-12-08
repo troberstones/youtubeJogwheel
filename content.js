@@ -9,7 +9,7 @@
   const SPEED_PRESETS = [0.5, 1, 1.5, 2, 2.5, 3];
 
   const settings = Object.assign(
-    { visible: true, secPerRev: 2, fps: 'auto', cache: true, mode: 'rotate', x: null, y: null },
+    { visible: true, secPerRev: 2, fps: 'auto', cache: true, mode: 'rotate', mini: false, x: null, y: null },
     JSON.parse(localStorage.getItem(STORE_KEY) || '{}')
   );
   const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(settings));
@@ -33,10 +33,11 @@
   };
   panel.append(
     el('div', 'jog-header', {},
-      el('span', 'jog-grip', { title: 'Drag to move', text: '⠿ Jog' }),
+      el('span', 'jog-grip', { title: 'Drag to move' }, '⠿', el('span', 'jog-title', { text: ' Jog' })),
       el('span', 'jog-header-buttons', {},
         el('button', 'jog-mode'),
         el('button', 'jog-cache', { text: '⚡' }),
+        el('button', 'jog-size'),
         el('button', 'jog-close', { title: 'Hide (Option/Alt+J, or the toolbar button)', text: '×' }))),
     el('div', 'jog-wheel', {},
       el('div', 'jog-rotor', {}, el('div', 'jog-dimple'))),
@@ -65,6 +66,7 @@
   const fpsBtn = $('.jog-fps');
   const cacheBtn = $('.jog-cache');
   const modeBtn = $('.jog-mode');
+  const sizeBtn = $('.jog-size');
   const playBtn = $('.jog-play');
   const speedBtns = [...panel.querySelectorAll('.jog-speed-preset')];
 
@@ -486,6 +488,20 @@
     save();
   });
 
+  // Mini view: a compact bar with a small wheel, the time and the transport buttons.
+  // The layout change is all CSS (see .mini in content.css).
+  const renderSize = () => {
+    panel.classList.toggle('mini', settings.mini);
+    sizeBtn.textContent = settings.mini ? '⤢' : '–';
+    sizeBtn.title = settings.mini ? 'Full view' : 'Mini view';
+  };
+  sizeBtn.addEventListener('click', () => {
+    settings.mini = !settings.mini;
+    renderSize();
+    applyPosition(); // keep it on screen at its new size
+    save();
+  });
+
   modeBtn.addEventListener('click', () => {
     settings.mode = settings.mode === 'drag' ? 'rotate' : 'drag';
     renderMode();
@@ -588,6 +604,7 @@
   renderButtons();
   renderCache();
   renderMode();
+  renderSize();
   applyVisibility();
   raise();
   requestAnimationFrame(tick);

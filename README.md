@@ -2,6 +2,15 @@
 
 A Chrome extension that adds a floating jog wheel to YouTube for fine scrubbing.
 
+![The jog wheel panel over a YouTube video](docs/screenshot-full.jpg)
+
+The panel has two sizes. The **mini view** is a compact bar with a small wheel, the time and
+the play/step buttons:
+
+![The jog wheel in mini view](docs/screenshot-mini.jpg)
+
+<sub>Video in screenshots: *Big Buck Bunny* © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).</sub>
+
 ## Install
 
 1. Open `chrome://extensions`
@@ -26,6 +35,7 @@ A Chrome extension that adds a floating jog wheel to YouTube for fine scrubbing.
 | `s/rev` button | Cycle 0.5 / 1 / 2 / 5 / 10 / 30 seconds per turn |
 | `fps` button | Frame rate for frame stepping. Green = auto-detected; click to override (auto/24/25/30/50/60) |
 | Drag `⠿ Jog` | Move the panel (position is remembered) |
+| `–` / `⤢` button | Switch to the mini view / back to the full view (remembered) |
 | `⚡` button | Frame cache on/off (on by default; hover to see how many frames are cached) |
 | Option+J / Alt+J, or the extension's toolbar button | Show/hide the panel. The toolbar button shows a green **ON** or grey **OFF** badge on YouTube tabs |
 

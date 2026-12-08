@@ -116,3 +116,27 @@
 #yt-jog-panel .jog-speed { margin-bottom: 4px; gap: 2px; }
 #yt-jog-panel .jog-speed button { padding: 4px 0; font-variant-numeric: tabular-nums; }
 #yt-jog-panel .jog-speed button.on { background: #6fdc8c; color: #111; }
+
+/* ---- Mini view: one compact row ---- */
+#yt-jog-panel .jog-size { background: transparent; padding: 0 4px; font-size: 14px; }
+#yt-jog-panel.mini {
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+/* Let the header's pieces sit in the row: grip first, its buttons last. */
+#yt-jog-panel.mini .jog-header { display: contents; }
+#yt-jog-panel.mini .jog-grip { order: 0; }
+#yt-jog-panel.mini .jog-header-buttons { order: 10; }
+#yt-jog-panel.mini .jog-title,
+#yt-jog-panel.mini .jog-mode,
+#yt-jog-panel.mini .jog-cache,
+#yt-jog-panel.mini .jog-speed,
+#yt-jog-panel.mini .jog-controls:not(.jog-transport) { display: none; }
+#yt-jog-panel.mini .jog-wheel { width: 40px; height: 40px; margin: 0; }
+#yt-jog-panel.mini .jog-dimple { top: 3px; width: 7px; height: 7px; margin-left: -3.5px; }
+#yt-jog-panel.mini .jog-readout { margin: 0; font-size: 14px; min-width: 76px; }
+#yt-jog-panel.mini .jog-transport { margin: 0; width: 112px; }
