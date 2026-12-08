@@ -34,7 +34,7 @@ the play/step buttons:
 | ◀\| / \|▶ buttons | Step 1 frame (Shift-click = 10) |
 | `s/rev` button | Cycle 0.5 / 1 / 2 / 5 / 10 / 30 seconds per turn |
 | `fps` button | Frame rate for frame stepping. Green = auto-detected; click to override (auto/24/25/30/50/60) |
-| Drag `⠿ Jog` | Move the panel (position is remembered) |
+| Drag `⠿` | Move the panel. The full and mini views each remember their own position |
 | `–` / `⤢` button | Switch to the mini view / back to the full view (remembered) |
 | `⚡` button | Frame cache on/off (on by default; hover to see how many frames are cached) |
 | Option+J / Alt+J, or the extension's toolbar button | Show/hide the panel. The toolbar button shows a green **ON** or grey **OFF** badge on YouTube tabs |

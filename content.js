@@ -9,7 +9,7 @@
   const SPEED_PRESETS = [0.5, 1, 1.5, 2, 2.5, 3];
 
   const settings = Object.assign(
-    { visible: true, secPerRev: 2, fps: 'auto', cache: true, mode: 'rotate', mini: false, x: null, y: null },
+    { visible: true, secPerRev: 2, fps: 'auto', cache: true, mode: 'rotate', mini: false, x: null, y: null, miniX: null, miniY: null },
     JSON.parse(localStorage.getItem(STORE_KEY) || '{}')
   );
   const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(settings));
@@ -284,16 +284,20 @@
     } catch {}
   };
 
+  // Each view keeps its own position: x/y for the full view, miniX/miniY for the mini view.
+  const posKeys = () => (settings.mini ? ['miniX', 'miniY'] : ['x', 'y']);
+
   const applyPosition = () => {
-    if (settings.x == null || settings.y == null) {
+    const [kx, ky] = posKeys();
+    if (settings[kx] == null || settings[ky] == null) {
       panel.style.right = '24px';
       panel.style.bottom = '24px';
       panel.style.left = panel.style.top = '';
       return;
     }
     // Keep it on screen if the window shrank.
-    const x = Math.min(Math.max(0, settings.x), window.innerWidth - panel.offsetWidth);
-    const y = Math.min(Math.max(0, settings.y), window.innerHeight - panel.offsetHeight);
+    const x = Math.min(Math.max(0, settings[kx]), window.innerWidth - panel.offsetWidth);
+    const y = Math.min(Math.max(0, settings[ky]), window.innerHeight - panel.offsetHeight);
     panel.style.left = `${x}px`;
     panel.style.top = `${y}px`;
     panel.style.right = panel.style.bottom = '';
@@ -498,7 +502,7 @@
   sizeBtn.addEventListener('click', () => {
     settings.mini = !settings.mini;
     renderSize();
-    applyPosition(); // keep it on screen at its new size
+    applyPosition(); // move to this view's own saved position
     save();
   });
 
@@ -532,8 +536,9 @@
   });
   grip.addEventListener('pointermove', (e) => {
     if (!dragOffset) return;
-    settings.x = e.clientX - dragOffset.x;
-    settings.y = e.clientY - dragOffset.y;
+    const [kx, ky] = posKeys();
+    settings[kx] = e.clientX - dragOffset.x;
+    settings[ky] = e.clientY - dragOffset.y;
     applyPosition();
   });
   grip.addEventListener('pointerup', () => {
