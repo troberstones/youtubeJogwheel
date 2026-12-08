@@ -24,6 +24,7 @@ the play/step buttons:
 | --- | --- |
 | Drag around the wheel (rotate mode, `↻`) | Scrub: one full turn = the `s/rev` setting (default 2 s). Suits trackpads |
 | Drag left/right on the wheel (drag mode, `↔`) | Scrub: 300 px = one turn's worth (the `s/rev` setting). Suits mice; you can drag past the edge of the panel |
+| Drag left/right on the video | Scrub, at the same scale as drag mode. A plain click still plays/pauses, and YouTube's own controls (progress bar, buttons) work as usual. Only while the panel is showing |
 | `↻` / `↔` button | Switch between rotate and drag mode (remembered) |
 | …with Shift held | 10× coarser |
 | …with Option/Alt held | 10× finer |

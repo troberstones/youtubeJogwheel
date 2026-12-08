@@ -405,6 +405,55 @@
   wheel.addEventListener('pointerup', endDrag);
   wheel.addEventListener('pointercancel', endDrag);
 
+  // ---- Drag on the video itself ----
+  // While the panel is showing, dragging left/right on the video scrubs it, on the same
+  // scale as drag mode. A press only becomes a scrub after it moves a few pixels, so a
+  // plain click still reaches YouTube (play/pause); the click that ends a scrub is
+  // swallowed so it doesn't toggle playback. YouTube's own controls are left alone.
+  const VIDEO_DRAG_THRESHOLD = 6; // px
+  const PLAYER_UI =
+    '.ytp-chrome-bottom, .ytp-chrome-top, .ytp-popup, .ytp-ce-element, .ytp-ad-module, ' +
+    '.ytp-cards-teaser, .ytp-endscreen-content, button, a, input, textarea';
+  let videoDrag = null; // { startX, lastX, scrubbing }
+
+  window.addEventListener('pointerdown', (e) => {
+    if (!settings.visible || e.button !== 0 || e.pointerType === 'touch') return;
+    const t = e.composedPath()[0];
+    if (!(t instanceof Element) || !t.closest('.html5-video-player') || t.closest(PLAYER_UI)) return;
+    videoDrag = { startX: e.clientX, lastX: e.clientX, scrubbing: false };
+  }, true);
+
+  window.addEventListener('pointermove', (e) => {
+    if (!videoDrag) return;
+    if (!videoDrag.scrubbing) {
+      if (Math.abs(e.clientX - videoDrag.startX) < VIDEO_DRAG_THRESHOLD) return;
+      videoDrag.scrubbing = true;
+      document.documentElement.classList.add('yt-jog-scrubbing');
+    }
+    const turns = (e.clientX - videoDrag.lastX) / DRAG_PX_PER_REV;
+    videoDrag.lastX = e.clientX;
+    if (!turns) return;
+    const mult = e.shiftKey ? 10 : e.altKey ? 0.1 : 1;
+    seekBy(turns * settings.secPerRev * mult);
+    rotation += turns * 360;
+    rotor.style.transform = `rotate(${rotation}deg)`;
+  }, true);
+
+  const endVideoDrag = () => {
+    if (videoDrag?.scrubbing) {
+      document.documentElement.classList.remove('yt-jog-scrubbing');
+      const swallow = (ev) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+      };
+      window.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener('click', swallow, true), 0);
+    }
+    videoDrag = null;
+  };
+  window.addEventListener('pointerup', endVideoDrag, true);
+  window.addEventListener('pointercancel', endVideoDrag, true);
+
   // Mouse wheel / trackpad over the jog wheel: frame stepping.
   let wheelAccum = 0;
   wheel.addEventListener(

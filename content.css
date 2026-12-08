@@ -140,3 +140,6 @@
 #yt-jog-panel.mini .jog-dimple { top: 3px; width: 7px; height: 7px; margin-left: -3.5px; }
 #yt-jog-panel.mini .jog-readout { margin: 0; font-size: 14px; min-width: 76px; }
 #yt-jog-panel.mini .jog-transport { margin: 0; width: 112px; }
+
+/* While scrubbing by dragging on the video */
+.yt-jog-scrubbing, .yt-jog-scrubbing * { cursor: ew-resize !important; user-select: none !important; }
